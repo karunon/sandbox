@@ -74,6 +74,6 @@
 
 ## 次のアクション
 
-- [ ] M0: Gleam / Erlang の開発環境をセットアップする
-- [ ] M0: `tutorial-gleam` 内で Gleam プロジェクトを作成し、`gleam run` / `gleam test` を確認する
+- [x] M0: Gleam / Erlang の開発環境をセットアップする
+- [x] M0: `tutorial-gleam` 内で Gleam プロジェクトを作成し、`gleam run` / `gleam test` を確認する
 - [ ] M1: Language Tour を Basics から進め、Rust/Gleam の違いメモを残す
