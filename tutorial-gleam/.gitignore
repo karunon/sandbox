@@ -1,0 +1,10 @@
+# Gleam build artifacts
+build/
+
+# Nix
+result
+.direnv/
+
+# OS / editor
+.DS_Store
+*.swp
