@@ -1,4 +1,7 @@
 import gleam/int
+import gleam/list
+import gleam/option.{type Option, None, Some}
+import gleam/string
 
 pub type Status {
   Pending
@@ -29,4 +32,25 @@ pub fn format_todo(item: Todo) -> String {
   }
 
   "#" <> int.to_string(item.id) <> " [" <> mark <> "] " <> item.text
+}
+
+pub fn add_todo(
+  todos: List(Todo),
+  text: String,
+) -> Result(List(Todo), TodoError) {
+  case string.trim(text) {
+    "" -> Error(EmptyText)
+    trimmed -> Ok([Todo(list.length(todos) + 1, trimmed, Pending), ..todos])
+  }
+}
+
+pub fn find_todo(todos: List(Todo), id: Int) -> Option(Todo) {
+  case todos {
+    [] -> None
+    [item, ..rest] ->
+      case item.id == id {
+        True -> Some(item)
+        False -> find_todo(rest, id)
+      }
+  }
 }

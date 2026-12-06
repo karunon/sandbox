@@ -1,4 +1,13 @@
+import gleam/option.{None, Some}
 import m1/data_types
+
+fn sample_todos() -> List(data_types.Todo) {
+  [
+    data_types.Todo(1, "write tests", data_types.Pending),
+    data_types.Todo(3, "read the tour", data_types.Done),
+    data_types.Todo(7, "buy milk", data_types.Pending),
+  ]
+}
 
 pub fn format_status_test() {
   assert data_types.format_status(data_types.Pending) == "pending"
@@ -18,4 +27,18 @@ pub fn format_todo_test() {
       data_types.Pending,
     ))
     == "#2 [ ] buy milk"
+}
+
+pub fn add_todo_test() {
+  assert data_types.add_todo([], "") == Error(data_types.EmptyText)
+  assert data_types.add_todo([], " ") == Error(data_types.EmptyText)
+  assert data_types.add_todo([], "  buy milk  ")
+    == Ok([data_types.Todo(1, "buy milk", data_types.Pending)])
+}
+
+pub fn find_todo_test() {
+  assert data_types.find_todo(sample_todos(), 1)
+    == Some(data_types.Todo(1, "write tests", data_types.Pending))
+  assert data_types.find_todo(sample_todos(), 2) == None
+  assert data_types.find_todo([], 1) == None
 }
