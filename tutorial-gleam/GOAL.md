@@ -16,7 +16,7 @@
 
 | 種別 | ゴール | 状態 |
 |---|---|---|
-| メイン | テスト付きミニTODO CLIを完成させる | 未着手 |
+| メイン | テスト付きミニTODO CLIを完成させる | 進行中 |
 | サブ | Exercism Gleam track の基礎問題を厳選して定着する | 未着手 |
 | ストレッチ | BEAM の process / actor の最小例を動かす | 未着手 |
 
@@ -24,8 +24,8 @@
 
 ### メイン（ミニTODO CLI）
 
-- [ ] `gleam new` / `gleam run` / `gleam test` で開発・実行・テストできる
-- [ ] `case`、カスタム型、`Result` / `Option`、モジュール分割を使っている
+- [x] `gleam new` / `gleam run` / `gleam test` で開発・実行・テストできる
+- [x] `case`、カスタム型、`Result` / `Option`、モジュール分割を使っている
 - [ ] CLI の主要処理にテストがある（正常系 + エラー系）
 - [ ] README に実行方法と学んだことが書かれている
 
@@ -76,4 +76,8 @@
 
 - [x] M0: Gleam / Erlang の開発環境をセットアップする
 - [x] M0: `tutorial-gleam` 内で Gleam プロジェクトを作成し、`gleam run` / `gleam test` を確認する
-- [ ] M1: Language Tour を Basics から進め、Rust/Gleam の違いメモを残す
+- [x] M1: Language Tour の Basics を進め、Rust/Gleam の違いメモを残す（`notes/m1-basics.md`）
+- [x] M1: データ型・`case`・`Result` / `Option`・List を実装し、正常系＋エラー系のテストを書く（`hello/src/m1/data_types.gleam`）
+- [ ] M2: Exercism Gleam track から基礎問題を 1〜2 問解き、型 / パターン / `Result` の使い方を説明する
+- [ ] M3: `count_done` / `format_todos` / `parse_id` を仕上げ、CLI 層（引数パース・IO・永続化）を作る
+- [ ] M3: README に実行方法と学んだことを書く
