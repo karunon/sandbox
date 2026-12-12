@@ -53,3 +53,14 @@ pub fn mark_done_test() {
   assert data_types.mark_done(sample_todos(), 99)
     == Error(data_types.NotFound(99))
 }
+
+pub fn count_done_test() {
+  assert data_types.count_done(sample_todos()) == 1
+  assert data_types.count_done([]) == 0
+  assert data_types.count_done([
+      data_types.Todo(1, "write tests", data_types.Done),
+      data_types.Todo(3, "read the tour", data_types.Done),
+      data_types.Todo(7, "buy milk", data_types.Done),
+    ])
+    == 3
+}

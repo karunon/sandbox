@@ -71,3 +71,12 @@ pub fn mark_done(todos: List(Todo), id: Int) -> Result(List(Todo), TodoError) {
     }
   }
 }
+
+pub fn count_done(todos: List(Todo)) -> Int {
+  list.fold(todos, 0, fn(count, item) {
+    case item.status {
+      Done -> count + 1
+      Pending -> count
+    }
+  })
+}
