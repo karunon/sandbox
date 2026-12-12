@@ -78,6 +78,8 @@
 - [x] M0: `tutorial-gleam` 内で Gleam プロジェクトを作成し、`gleam run` / `gleam test` を確認する
 - [x] M1: Language Tour の Basics を進め、Rust/Gleam の違いメモを残す（`notes/m1-basics.md`）
 - [x] M1: データ型・`case`・`Result` / `Option`・List を実装し、正常系＋エラー系のテストを書く（`hello/src/m1/data_types.gleam`）
+- [x] M3: `count_done` / `format_todos` を実装し、テストを追加する
 - [ ] M2: Exercism Gleam track から基礎問題を 1〜2 問解き、型 / パターン / `Result` の使い方を説明する
-- [ ] M3: `count_done` / `format_todos` / `parse_id` を仕上げ、CLI 層（引数パース・IO・永続化）を作る
+- [ ] M3: `parse_id` を実装する
+- [ ] M3: CLI 層（引数パース・IO・永続化）を作る
 - [ ] M3: README に実行方法と学んだことを書く
