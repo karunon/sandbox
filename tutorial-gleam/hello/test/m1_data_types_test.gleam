@@ -29,6 +29,12 @@ pub fn format_todo_test() {
     == "#2 [ ] buy milk"
 }
 
+pub fn format_todos_test() {
+  assert data_types.format_todos([]) == ""
+  assert data_types.format_todos(sample_todos())
+    == "#1 [ ] write tests\n#3 [x] read the tour\n#7 [ ] buy milk"
+}
+
 pub fn add_todo_test() {
   assert data_types.add_todo([], "") == Error(data_types.EmptyText)
   assert data_types.add_todo([], " ") == Error(data_types.EmptyText)

@@ -34,6 +34,12 @@ pub fn format_todo(item: Todo) -> String {
   "#" <> int.to_string(item.id) <> " [" <> mark <> "] " <> item.text
 }
 
+pub fn format_todos(todos: List(Todo)) -> String {
+  todos
+  |> list.map(format_todo)
+  |> string.join("\n")
+}
+
 pub fn add_todo(
   todos: List(Todo),
   text: String,
