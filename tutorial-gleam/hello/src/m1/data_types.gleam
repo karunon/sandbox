@@ -54,3 +54,20 @@ pub fn find_todo(todos: List(Todo), id: Int) -> Option(Todo) {
       }
   }
 }
+
+pub fn mark_done(todos: List(Todo), id: Int) -> Result(List(Todo), TodoError) {
+  case todos {
+    [] -> Error(NotFound(id))
+    [item, ..rest] -> {
+      case item.id == id {
+        True -> Ok([Todo(..item, status: Done), ..rest])
+        False -> {
+          case mark_done(rest, id) {
+            Ok(updated) -> Ok([item, ..updated])
+            Error(error) -> Error(error)
+          }
+        }
+      }
+    }
+  }
+}

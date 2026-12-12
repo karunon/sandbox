@@ -42,3 +42,14 @@ pub fn find_todo_test() {
   assert data_types.find_todo(sample_todos(), 2) == None
   assert data_types.find_todo([], 1) == None
 }
+
+pub fn mark_done_test() {
+  assert data_types.mark_done(sample_todos(), 7)
+    == Ok([
+      data_types.Todo(1, "write tests", data_types.Pending),
+      data_types.Todo(3, "read the tour", data_types.Done),
+      data_types.Todo(7, "buy milk", data_types.Done),
+    ])
+  assert data_types.mark_done(sample_todos(), 99)
+    == Error(data_types.NotFound(99))
+}
