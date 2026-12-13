@@ -86,3 +86,10 @@ pub fn count_done(todos: List(Todo)) -> Int {
     }
   })
 }
+
+pub fn parse_id(input: String) -> Result(Int, TodoError) {
+  case int.parse(input) {
+    Ok(id) -> Ok(id)
+    Error(_) -> Error(InvalidId(input))
+  }
+}

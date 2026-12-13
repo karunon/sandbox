@@ -70,3 +70,9 @@ pub fn count_done_test() {
     ])
     == 3
 }
+
+pub fn parse_id_test() {
+  assert data_types.parse_id("42") == Ok(42)
+  assert data_types.parse_id("abc") == Error(data_types.InvalidId("abc"))
+  assert data_types.parse_id("") == Error(data_types.InvalidId(""))
+}
