@@ -16,6 +16,7 @@ pub type TodoError {
   EmptyText
   NotFound(Int)
   InvalidId(String)
+  UnknownCommand(String)
 }
 
 pub fn format_status(status: Status) -> String {

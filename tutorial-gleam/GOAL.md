@@ -80,6 +80,17 @@
 - [x] M1: データ型・`case`・`Result` / `Option`・List を実装し、正常系＋エラー系のテストを書く（`hello/src/m1/data_types.gleam`）
 - [x] M3: `count_done` / `format_todos` を実装し、テストを追加する
 - [x] M3: `parse_id` を実装し、正常系＋エラー系のテストを追加する
+- [x] M3: `argv` を導入し、`parse_command` でコマンドをパースする（`add` / `list` / `done`）
+- [x] M3: `Outcome` 型と `execute` を実装し、コマンドを実際の処理に振り分ける
+- [x] M3: `parse_command` / `execute` の正常系＋エラー系テストを追加する
+- [x] M3: `main` をパース → 実行 → メッセージ表示につなぐ
 - [ ] M2: Exercism Gleam track から基礎問題を 1〜2 問解き、型 / パターン / `Result` の使い方を説明する
-- [ ] M3: CLI 層（`argv` 導入・引数パース・IO・永続化）を作る
+- [ ] M3: 永続化（ローカルファイルへの保存・読み込み）を作る
 - [ ] M3: README に実行方法と学んだことを書く
+
+## 進捗メモ
+
+- M1: 基礎文法とコアロジック（`data_types.gleam`）は完了。
+- M3: CLI 層は `argv` → `parse_command` → `execute` → `main` まで接続済み。`add` / `list` / `done` が動作する。
+- 現状の制約: 実行ごとに状態がリセットされる（永続化が未実装）。`list` は常に空。
+- 次: `storage.gleam` で `encode_todos` / `decode_todos` を実装し、`main` から読み書きする。
